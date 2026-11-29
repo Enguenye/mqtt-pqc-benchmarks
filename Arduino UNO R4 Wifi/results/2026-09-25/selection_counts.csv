@@ -1,0 +1,7 @@
+﻿"source_section","build_config_id","algorithm","transport","input_samples","sample_limit","warmup_removed","cap_removed","excluded_samples","retained_samples","first_retained_sample","last_retained_sample"
+"EC","config_01","BearSSL-X25519-BLAKE2b",,"33","30","1","2","0","30","3","32"
+"ML-KEM","config_02","ML-KEM-512",,"32","30","1","1","0","30","2","31"
+"ML-KEM","config_02","BearSSL-X25519-BLAKE2b",,"32","30","1","1","0","30","2","31"
+"Exp 2","config_03",,"tls_x25519_mlkem768","62","60","0","0","62","0",,
+"Exp 2","config_03",,"tls_x25519","62","60","2","0","0","60","7","184"
+"Exp 2","config_03",,"plain_mqtt","62","60","2","0","0","60","8","185"

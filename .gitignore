@@ -1,0 +1,132 @@
+# Publish only first-party experiment source, build support and result CSVs.
+# Everything is ignored unless explicitly allowed below.
+# This does not delete local files or untrack files already committed.
+*
+!/.gitignore
+!/README.md
+
+# Experiment roots. Keep these names: build files use relative paths.
+!/Arduino UNO R4 Wifi/
+!/ESP-32 MQTT PQC tests/
+!/ESP12E MQTT PQC project/
+!/measurement_common/
+
+# First-party firmware and headers in the allowed roots.
+!/*/src/
+!/*/src/**/
+!/*/src/**/*.c
+!/*/src/**/*.cc
+!/*/src/**/*.cpp
+!/*/src/**/*.cxx
+!/*/src/**/*.h
+!/*/src/**/*.hpp
+!/*/src/**/*.hxx
+!/*/src/**/*.ino
+!/*/src/**/*.s
+!/*/src/**/*.S
+!/*/include/
+!/*/include/**/
+!/*/include/**/*.c
+!/*/include/**/*.cc
+!/*/include/**/*.cpp
+!/*/include/**/*.cxx
+!/*/include/**/*.h
+!/*/include/**/*.hpp
+!/*/include/**/*.hxx
+!/*/include/**/*.ino
+!/*/include/**/*.s
+!/*/include/**/*.S
+
+# PlatformIO configuration and first-party build helpers.
+!/*/platformio.ini
+!/measurement_common/library.json
+!/measurement_common/*.py
+!/*/scripts/
+!/*/scripts/**/
+!/*/scripts/**/*.py
+!/*/scripts/**/*.ps1
+!/*/scripts/**/*.sh
+!/*/scripts/**/*.cmd
+!/*/scripts/**/*.bat
+!/*/scripts/**/*.c
+!/*/scripts/**/*.cpp
+!/*/scripts/**/*.h
+!/*/scripts/**/*.hpp
+!/*/extra_scripts/
+!/*/extra_scripts/**/
+!/*/extra_scripts/**/*.py
+!/*/extra_scripts/**/*.ps1
+!/*/extra_scripts/**/*.sh
+!/*/extra_scripts/**/*.cmd
+!/*/extra_scripts/**/*.bat
+!/*/extra_scripts/**/*.c
+!/*/extra_scripts/**/*.cpp
+!/*/extra_scripts/**/*.h
+!/*/extra_scripts/**/*.hpp
+!/*/test/
+!/*/test/**/
+!/*/test/**/*.py
+!/*/test/**/*.ps1
+!/*/test/**/*.sh
+!/*/test/**/*.cmd
+!/*/test/**/*.bat
+!/*/test/**/*.c
+!/*/test/**/*.cpp
+!/*/test/**/*.h
+!/*/test/**/*.hpp
+!/*/cmake/
+!/*/cmake/**/
+!/*/cmake/**/*.cmake
+
+# Small UNO serial diagnostic used when bringing up the experiments.
+!/Arduino UNO R4 Wifi/serial_probe/
+!/Arduino UNO R4 Wifi/serial_probe/platformio.ini
+!/Arduino UNO R4 Wifi/serial_probe/src/
+!/Arduino UNO R4 Wifi/serial_probe/src/**/*.cpp
+
+# Result data, selection audits and the source code of the CSV exporters.
+!/*/results/
+!/*/results/**/
+!/*/results/**/*.csv
+!/*/results/**/export*.ps1
+!/*/results/**/export*.py
+!/*/experiment*.csv
+
+# Keep generated content and dependencies excluded even inside allowed paths.
+**/.agents/
+**/.codex/
+**/.git/
+**/.vscode/
+**/.idea/
+**/.pio/
+**/.venv/
+**/venv/
+**/node_modules/
+**/lib/
+**/vendor/
+**/third_party/
+**/third-party/
+**/build/
+**/dist/
+**/__pycache__/
+**/.pytest_cache/
+/liboqs/
+/wolfssl/
+/hqc/
+/PQCrypto-LWEKE/
+/mosquitto-certs/
+
+# Private machine settings and credentials are never publication inputs.
+**/.env
+**/.env.*
+**/secrets.h
+**/secrets.hpp
+**/local_network_config.h
+**/credentials.h
+**/credentials.hpp
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+
+# New project roots or file types must be explicitly allowed above.
